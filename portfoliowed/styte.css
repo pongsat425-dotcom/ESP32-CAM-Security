@@ -1,0 +1,247 @@
+:root {
+    --bg-color: #050a10;
+    --primary: #00f3ff; /* Cyan Neon */
+    --secondary: #bc13fe; /* Purple Neon */
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Share Tech Mono', monospace;
+    --font-head: 'Orbitron', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; } /* ซ่อนเมาส์ปกติ */
+
+body {
+    background: var(--bg-color);
+    color: #fff;
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Background Canvas */
+#neural-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+}
+
+/* Custom Cursor */
+.cursor {
+    width: 8px; height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+}
+.cursor2 {
+    width: 40px; height: 40px;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease-out;
+    box-shadow: 0 0 10px var(--primary);
+}
+.hovered .cursor2 {
+    transform: scale(1.5);
+    background: rgba(0, 243, 255, 0.1);
+    border-color: var(--secondary);
+}
+
+/* Typography & Glitch */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.glitch {
+    font-family: var(--font-head);
+    font-size: 5vw;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    letter-spacing: 5px;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--bg-color);
+}
+.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(30px, 9999px, 10px, 0); }
+    5% { clip: rect(80px, 9999px, 90px, 0); }
+    100% { clip: rect(10px, 9999px, 60px, 0); }
+}
+@keyframes glitch-anim2 {
+    0% { clip: rect(60px, 9999px, 20px, 0); }
+    5% { clip: rect(10px, 9999px, 80px, 0); }
+    100% { clip: rect(90px, 9999px, 10px, 0); }
+}
+
+.typing-effect {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-top: 20px;
+    border-right: 2px solid var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(40) forwards, blink .75s step-end infinite;
+}
+@keyframes typing { to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Section Styling */
+section { padding: 80px 10%; position: relative; }
+.section-title {
+    font-family: var(--font-head);
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    border-left: 5px solid var(--primary);
+    padding-left: 20px;
+    text-transform: uppercase;
+}
+.sub-text { font-size: 1rem; color: #888; font-family: var(--font-main); }
+.txt-neon { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+/* Glass Cards & Tilt */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 2px; /* For border gradient effect */
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s;
+    backdrop-filter: blur(10px);
+}
+.card-content {
+    background: rgba(10, 20, 30, 0.8);
+    padding: 30px;
+    border-radius: 13px;
+    height: 100%;
+}
+.icon-bg { font-size: 50px; color: var(--glass-border); position: absolute; top: 20px; right: 20px; opacity: 0.5; }
+.card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.5rem; }
+.tags span {
+    display: inline-block;
+    font-size: 12px;
+    padding: 5px 10px;
+    margin: 10px 5px 0 0;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 20px;
+}
+
+/* Tech Stack Hexagon-ish */
+.tech-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.tech-card {
+    width: 120px; height: 120px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.tech-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 0 20px var(--primary); }
+.tech-icon { font-size: 40px; margin-bottom: 10px; color: #fff; }
+
+/* Skill Bars */
+.glass-panel {
+    background: rgba(255,255,255,0.03);
+    padding: 40px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+.skill { margin-bottom: 25px; }
+.skill-info { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.bar { width: 100%; height: 10px; background: #112; border-radius: 5px; overflow: hidden; border: 1px solid #333; }
+.progress { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); width: 0; box-shadow: 0 0 15px var(--primary); transition: width 1.5s ease-out; }
+
+/* Contact Inputs */
+.input-group { position: relative; margin-bottom: 30px; }
+.input-group input, .input-group textarea {
+    width: 100%; padding: 15px;
+    background: transparent; border: none;
+    border-bottom: 2px solid #555;
+    color: #fff; font-family: var(--font-main); font-size: 16px;
+    outline: none; transition: 0.3s;
+}
+.input-group label {
+    position: absolute; left: 0; top: 15px;
+    color: #888; transition: 0.3s; pointer-events: none;
+}
+.input-group input:focus ~ label,
+.input-group input:valid ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:valid ~ label {
+    top: -10px; font-size: 12px; color: var(--primary);
+}
+.input-group input:focus, .input-group textarea:focus { border-bottom-color: var(--primary); }
+
+.cyber-btn {
+    background: transparent; color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 15px 40px; font-family: var(--font-head);
+    font-size: 18px; letter-spacing: 2px; cursor: pointer;
+    position: relative; overflow: hidden; transition: 0.3s;
+}
+.cyber-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 30px var(--primary); }
+
+/* Reveal Animation */
+.reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Footer */
+footer { text-align: center; padding: 50px; border-top: 1px solid #333; margin-top: 50px; }
+.social-links { margin-bottom: 20px; }
+.social-btn { font-size: 24px; color: #fff; margin: 0 15px; transition: 0.3s; }
+.social-btn:hover { color: var(--primary); text-shadow: 0 0 15px var(--primary); }
+
+/* Profile Image Tech Frame */
+.img-container {
+    position: relative;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 30px rgba(0,243,255,0.3);
+}
+.img-container img { width: 100%; height: 100%; object-fit: cover; }
+.scan-line {
+    position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+    background: rgba(0, 243, 255, 0.8);
+    box-shadow: 0 0 10px var(--primary);
+    animation: scan 3s linear infinite;
+}
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
